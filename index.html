@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>107.9 THE GOON (FM)</title>
+<meta name="description" content="107.9 THE GOON (FM) — a 24-hour Goonathon. Stay in the zone. Don't finish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=VT323&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=1.0.0">
+</head>
+<body>
+<div id="wrap">
+<div id="stage" class="scan">
+
+  <!-- TITLE -->
+  <section id="s-title" class="screen on">
+    <div class="topbar">
+      <div class="dim vt">LIVE FROM THE GOON CAVE · CURTAINS CLOSED · INCOGNITO ON</div>
+      <div class="onair big"><i></i><b>ON AIR</b></div>
+    </div>
+    <div class="title-mid">
+      <div class="logo">
+        <div class="freq">107.9</div>
+        <div><h1>THE GOON</h1><div class="fm">(FM)</div></div>
+      </div>
+      <div class="dial"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span><div class="needle"></div></div>
+      <div class="tag vt">24 HOURS. NO SUNLIGHT. NO FINISHING.</div>
+      <div class="row">
+        <button class="btn hot" id="b-start">START GOONING</button>
+        <button class="btn ghost" id="b-how">HOW TO GOON</button>
+        <button class="btn ghost" id="b-hall">HALL OF GOONERS</button>
+      </div>
+    </div>
+    <div class="ticker"><div class="tick-in vt">GOONATHON HOUR 14 · TABS OPEN: 47 · LOTION: LOW · TISSUES: 2 LEFT · CALLER ON LINE 3 CAN'T FEEL HIS WRIST · MOM IS HOME AT 6 · DO NOT FINISH · GOONATHON HOUR 14 · TABS OPEN: 47 · LOTION: LOW · TISSUES: 2 LEFT · CALLER ON LINE 3 CAN'T FEEL HIS WRIST · MOM IS HOME AT 6 · DO NOT FINISH ·</div></div>
+  </section>
+
+  <!-- HOW TO -->
+  <section id="s-how" class="screen">
+    <div class="panel-center">
+      <h2>HOW TO GOON</h2>
+      <div class="how">
+        <div><kbd>SPACE</kbd><span><b>HOLD TO GOON.</b> The Edge Meter climbs. It has momentum — let go early. Stay in the green GOON ZONE to rack up points and keep listeners.</span></div>
+        <div><kbd>L</kbd><span><b>LOTION UP.</b> Lotion drains while you goon. Dry gooning wrecks your wrist and slows you down.</span></div>
+        <div><kbd>W</kbd><span><b>SIP WATER.</b> Hydration drains constantly. Sipping takes a second — no gooning while you drink.</span></div>
+        <div><kbd>X</kbd><span><b>PANIC CLOSE.</b> When MOM KNOCKS, close every tab and get your hands off the button before the timer runs out.</span></div>
+        <div><kbd>P</kbd><span><b>PICK UP THE PHONE.</b> Callers bring lotion, tissues, listeners... or it's your mom.</span></div>
+        <div><kbd>ESC</kbd><span><b>PAUSE.</b> Even gooners need a minute.</span></div>
+      </div>
+      <p class="vt dim">Hit the red and you FINISH. A tissue saves you once each. Out of tissues? It's over.<br>Run out of wrist, water, listeners, or dignity and it's also over. Survive 24 hours. Become legend.</p>
+      <button class="btn hot" data-go="s-title">GOT IT</button>
+    </div>
+  </section>
+
+  <!-- HALL -->
+  <section id="s-hall" class="screen">
+    <div class="panel-center">
+      <h2>HALL OF GOONERS</h2>
+      <div id="hall-list" class="hall"></div>
+      <button class="btn hot" data-go="s-title">BACK TO THE DIAL</button>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="s-game" class="screen">
+    <div class="g-top">
+      <div class="row c">
+        <div class="onair"><i></i><b>ON AIR</b></div>
+        <div class="mono18">107.9 THE GOON <span class="red">(FM)</span></div>
+      </div>
+      <div class="row vt big26">
+        <div class="dim">HOUR <span class="amb" id="h-hour">0</span>/24</div>
+        <div class="amb" id="h-clock">00:00:00</div>
+        <div class="dim">GOONERS <span class="ink" id="h-list">1,000</span></div>
+        <div class="dim">PTS <span class="ink" id="h-pts">0</span></div>
+      </div>
+    </div>
+
+    <div class="g-mid">
+      <div class="card vitals">
+        <div class="lbl">VITALS</div>
+        <div id="vitals"></div>
+        <div class="counts">
+          <div><div class="cnum amb" id="c-tabs">0</div><div class="vt dim">TABS OPEN</div></div>
+          <div><div class="cnum red" id="c-tiss">3</div><div class="vt dim">TISSUES</div></div>
+          <div><div class="cnum ink" id="c-bot">2</div><div class="vt dim">LOTION BOTTLES</div></div>
+          <div><div class="cnum grn" id="c-close">0</div><div class="vt dim">CLOSE CALLS</div></div>
+        </div>
+      </div>
+
+      <div class="center">
+        <div id="alert" class="alert">
+          <div><div class="a-h" id="a-h">MOM IS KNOCKING</div><div class="a-s vt" id="a-s">MASH [X]</div></div>
+          <div class="a-t vt" id="a-t">0:03</div>
+        </div>
+        <div class="cave" id="cave">
+          <div class="curtain l"></div><div class="curtain r"></div>
+          <div class="monitors">
+            <div class="mon blue" id="m1">INCOGNITO</div>
+            <div class="mon pink" id="m2">[CENSORED]</div>
+            <div class="mon blue" id="m3">TAB 0/0</div>
+          </div>
+          <div class="desk"></div>
+          <div class="tissues"><div class="box"><div class="puff"></div></div><span class="vt dim">TISSUES</span></div>
+          <div class="lotion"><span class="vt dim">LOTION</span><div class="bottle"><div class="cap"></div><div class="neck"></div><div class="body"><div class="fill" id="lot-fill"></div></div></div></div>
+          <div class="sip" id="sip">*GLUG GLUG*</div>
+          <div id="float" class="float"></div>
+          <div class="edge">
+            <div class="row sb"><div class="mono15">EDGE METER</div><div class="vt dim">HOLD [SPACE] · LET GO BEFORE THE RED</div></div>
+            <div class="bar" id="bar">
+              <div class="zone" id="zone"><span>THE GOON ZONE</span></div>
+              <div class="redz" id="redz"><span class="vt">NO!</span></div>
+              <div class="ndl" id="ndl"></div>
+            </div>
+            <div class="vt amb" id="quip">STAY IN THE ZONE.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="lbl">CALL-IN LINE</div>
+        <div class="card call" id="call">
+          <div class="row sb vt big20"><span class="amb" id="call-line">LINE 1</span><span class="dim" id="call-who">—</span></div>
+          <div class="call-q" id="call-q">No callers right now. The line is quiet. Too quiet.</div>
+          <div class="row">
+            <button class="btn sm hot" id="b-pick">PICK UP [P]</button>
+          </div>
+          <div class="ring" id="ring"></div>
+        </div>
+        <div class="lbl">ON-AIR LOG</div>
+        <div class="card log vt" id="log"></div>
+      </div>
+    </div>
+
+    <div class="keys">
+      <button class="key hot" id="k-goon"><kbd>SPACE</kbd><span>GOON (HOLD)</span></button>
+      <button class="key" id="k-lot"><kbd>L</kbd><span>LOTION UP</span></button>
+      <button class="key" id="k-wat"><kbd>W</kbd><span>SIP WATER</span></button>
+      <button class="key redb" id="k-pan"><kbd>X</kbd><span>PANIC CLOSE</span></button>
+      <button class="key" id="k-pause"><kbd>ESC</kbd><span>PAUSE</span></button>
+    </div>
+
+    <div id="pause" class="overlay">
+      <div class="panel-center">
+        <h2>PAUSED</h2>
+        <p class="vt dim">The tabs will still be there.</p>
+        <div class="row"><button class="btn hot" id="b-resume">BACK TO IT</button><button class="btn ghost" id="b-quit">QUIT TO DIAL</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OVER -->
+  <section id="s-over" class="screen">
+    <div class="panel-center over">
+      <div class="onair off big"><i></i><b>OFF AIR</b></div>
+      <h1 id="o-h" class="red">YOU FINISHED.</h1>
+      <div class="vt o-sub" id="o-sub">Hour 19. You blew it.</div>
+      <div class="stats" id="o-stats"></div>
+      <div class="vt amb" id="o-best"></div>
+      <div class="row">
+        <button class="btn hot" id="b-again">RUN IT BACK (AFTER A NAP)</button>
+        <button class="btn ghost" data-go="s-title">BACK TO THE DIAL</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="corner">
+    <button id="b-mute" class="mini" aria-label="Mute">SOUND: ON</button>
+    <button id="b-update" class="mini" aria-label="Load latest build">UPDATE</button>
+  </div>
+  <div id="rotate" class="vt">TURN YOUR PHONE SIDEWAYS. GOONING IS A LANDSCAPE ACTIVITY.</div>
+</div>
+</div>
+<script src="js/audio.js?v=1.0.0"></script>
+<script src="js/game.js?v=1.0.0"></script>
+</body>
+</html>
